@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pragya Khare | Backend Developer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">Pragya Khare</div>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Python Backend Developer</h1>
+    <p>Building scalable APIs and solving real-world engineering problems.</p>
+    <a href="#projects" class="btn">View My Work</a>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+    <h2>About Me</h2>
+    <p>
+        Backend developer with experience in Python, FastAPI, databases,
+        and system design fundamentals. Passionate about clean architecture,
+        performance optimization, and problem solving.
+    </p>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+    <h2>Projects</h2>
+    <div id="projectList" class="project-grid"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Pragya Khare | Built with FastAPI</p>
+</footer>
+
+<script>
+async function loadProjects() {
+    const response = await fetch('/projects');
+    const projects = await response.json();
+
+    const projectList = document.getElementById("projectList");
+    projectList.innerHTML = "";
+
+    projects.forEach(p => {
+        projectList.innerHTML += `
+            <div class="card">
+                <h3>${p.title}</h3>
+                <p>${p.description}</p>
+                <span>${p.tech_stack || ""}</span>
+            </div>
+        `;
+    });
+}
+
+document.getElementById("contactForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    await fetch('/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            message: document.getElementById("message").value
+        })
+    });
+
+    alert("Message Sent Successfully!");
+    document.getElementById("contactForm").reset();
+});
+
+loadProjects();
+</script>
+
+</body>
+</html>
